@@ -59,8 +59,6 @@ export default function HomeScreen() {
       <BloomHeader
         eyebrow="Today"
         title={'Big things\nbuild here'}
-        art={ART.tasksBranch}
-        artClassName="-right-6 -top-7 h-40 w-40"
         accessory={
           <BloomRing ratio={tasksRatio} size={88} stroke={4.5} color={Colors.light.hero} trackColor={Colors.light.goldSoftTint}>
             <View className="items-center">
