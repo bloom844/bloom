@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { Image } from '@/components/image';
 
 import { BloomText } from '@/features/bloom/components/bloom-text';
+import { cn } from '@/lib/cn';
 
 type BloomHeaderProps = {
   eyebrow: string;
@@ -19,7 +20,7 @@ export function BloomHeader({ eyebrow, title, subtitle, art, artClassName, acces
   return (
     <View className="relative">
       {art ? (
-        <View pointerEvents="none" className={artClassName ?? 'absolute -right-5 -top-4 h-44 w-44'}>
+        <View pointerEvents="none" className={cn('absolute z-10', artClassName ?? '-right-5 -top-4 h-44 w-44')}>
           <Image source={art} className="h-full w-full" contentFit="contain" transition={200} />
         </View>
       ) : null}

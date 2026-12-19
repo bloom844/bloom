@@ -139,6 +139,8 @@ function BloomTaskSheetBody({ isOpen, task, onClose }: BloomTaskSheetProps) {
         }}
         placeholder="What do you want to get done?"
         autoFocus={!task}
+        returnKeyType="done"
+        onSubmitEditing={save}
       />
       <View className="gap-1.5">
         <BloomText type="micro" className="font-sans-medium text-[10px] uppercase tracking-[0.1em]">

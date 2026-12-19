@@ -63,6 +63,7 @@ export function BloomRoutineRunner() {
   const doneIDs = routine.completion[today] ?? [];
   const stepDone = doneIDs.includes(step.id);
   const isLast = stepIndex >= steps.length - 1;
+  const nextStep = steps[stepIndex + 1] ?? null;
   const timerDone = remaining <= 0;
 
   function completeStep() {
@@ -166,34 +167,44 @@ export function BloomRoutineRunner() {
 
             <View className="flex-1" />
 
-            <View className="flex-row items-center gap-3">
-              <BloomPressable
-                accessibilityRole="button"
-                accessibilityLabel="Previous step"
-                disabled={stepIndex === 0}
-                onPress={goBack}
-                className={cn(
-                  'h-12 w-12 items-center justify-center rounded-full border border-line bg-surface',
-                  stepIndex === 0 ? 'opacity-40' : '',
-                )}>
-                <BloomIcon name="arrow-back" size={18} color={Colors.light.text} />
-              </BloomPressable>
-              <View className="flex-1">
-                {stepDone ? (
-                  <BloomPillButton
-                    label={isLast ? 'Finish routine' : 'Next step'}
-                    tone="surface"
-                    onPress={() => {
-                      if (isLast) {
-                        setFinished(true);
-                        return;
-                      }
-                      setRunnerStepIndex(stepIndex + 1);
-                    }}
-                  />
-                ) : (
-                  <BloomPillButton label={isLast ? 'Complete routine' : 'Complete step'} tone="dark" onPress={completeStep} />
-                )}
+            <View className="gap-3">
+              <View className="flex-row items-center">
+                <BloomText type="micro" className="text-[10px] uppercase tracking-[0.1em]">
+                  Next up
+                </BloomText>
+                <BloomText type="subtitle" className="flex-1 text-right text-[13px]">
+                  {nextStep ? nextStep.title : 'Last step of the routine'}
+                </BloomText>
+              </View>
+              <View className="flex-row items-center gap-3">
+                <BloomPressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Previous step"
+                  disabled={stepIndex === 0}
+                  onPress={goBack}
+                  className={cn(
+                    'h-12 w-12 items-center justify-center rounded-full border border-line bg-surface',
+                    stepIndex === 0 ? 'opacity-40' : '',
+                  )}>
+                  <BloomIcon name="arrow-back" size={18} color={Colors.light.text} />
+                </BloomPressable>
+                <View className="flex-1">
+                  {stepDone ? (
+                    <BloomPillButton
+                      label={isLast ? 'Finish routine' : 'Next step'}
+                      tone="surface"
+                      onPress={() => {
+                        if (isLast) {
+                          setFinished(true);
+                          return;
+                        }
+                        setRunnerStepIndex(stepIndex + 1);
+                      }}
+                    />
+                  ) : (
+                    <BloomPillButton label={isLast ? 'Complete routine' : 'Complete step'} tone="dark" onPress={completeStep} />
+                  )}
+                </View>
               </View>
             </View>
           </>

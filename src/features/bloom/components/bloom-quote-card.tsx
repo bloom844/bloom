@@ -15,7 +15,7 @@ type BloomQuoteCardProps = {
 };
 
 /** The paper quote banner with a gold opening mark and a misty ridge photograph. */
-export function BloomQuoteCard({ quote, art, attribution = 'Unknown', className }: BloomQuoteCardProps) {
+export function BloomQuoteCard({ quote, art, attribution, className }: BloomQuoteCardProps) {
   return (
     <View className={cn('relative min-h-[88px] overflow-hidden rounded-[21px] border border-line/70 bg-surface shadow-paper', className)}>
       <Image
@@ -32,7 +32,7 @@ export function BloomQuoteCard({ quote, art, attribution = 'Unknown', className 
             {quote}
           </BloomText>
           <BloomText type="micro" className="font-sans-medium text-[9px] tracking-[0.12em] text-muted">
-            — {attribution.toUpperCase()}
+            {attribution ? `— ${attribution.toUpperCase()}` : '— UNKNOWN'}
           </BloomText>
         </View>
       </View>

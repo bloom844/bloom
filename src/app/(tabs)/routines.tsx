@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 import { BloomCard } from '@/features/bloom/components/bloom-card';
@@ -11,6 +11,7 @@ import { BloomPressable } from '@/features/bloom/components/bloom-pressable';
 import { BloomProgressBar } from '@/features/bloom/components/bloom-progress-bar';
 import { BloomQuoteCard } from '@/features/bloom/components/bloom-quote-card';
 import { BloomText } from '@/features/bloom/components/bloom-text';
+import { BloomScreen } from '@/features/bloom/components/bloom-screen';
 import { useRoutinesScreen } from '@/features/bloom/hooks/use-routines-screen';
 import { ROUTINE_TYPES } from '@/features/bloom/types/bloom';
 import { formatTime } from '@/features/bloom/utils/date';
@@ -42,13 +43,13 @@ export default function RoutinesScreen() {
   const eyebrow = routine ? routine.name.toUpperCase() : `${activeLabel.toUpperCase()} ROUTINE`;
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-28 gap-5">
+    <BloomScreen>
       <BloomHeader
         eyebrow="Routines"
         title={'A calmer you,\nevery day'}
         subtitle={'Thoughtful routines create a more\nfocused, balanced life.'}
         art={ART.routineBranch}
-        artClassName="absolute -right-5 -top-5 h-40 w-48"
+        artClassName="-right-5 -top-5 h-40 w-48"
       />
 
       <View className="flex-row gap-2.5">
@@ -193,6 +194,6 @@ export default function RoutinesScreen() {
       {routine && steps.length > 0 ? (
         <BloomQuoteCard quote={'Small steps every morning\ncreate a brighter you.'} art={ART.routineRidge} />
       ) : null}
-    </ScrollView>
+    </BloomScreen>
   );
 }

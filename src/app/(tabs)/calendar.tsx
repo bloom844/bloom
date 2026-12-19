@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 import { BloomCalendarMonth } from '@/features/bloom/components/bloom-calendar-month';
@@ -13,6 +13,7 @@ import { BloomQuoteCard } from '@/features/bloom/components/bloom-quote-card';
 import { BloomSegmented } from '@/features/bloom/components/bloom-segmented';
 import { BloomText } from '@/features/bloom/components/bloom-text';
 import { BloomTimelineRow } from '@/features/bloom/components/bloom-timeline-row';
+import { BloomScreen } from '@/features/bloom/components/bloom-screen';
 import { useCalendarScreen } from '@/features/bloom/hooks/use-calendar-screen';
 import type { CalendarView } from '@/features/bloom/types/bloom-ui';
 import { formatHeaderDateUpper } from '@/features/bloom/utils/date';
@@ -43,13 +44,13 @@ export default function CalendarScreen() {
   const heroTitle = isTodaySelected ? 'Small steps\nmake a big day.' : `${formatHeaderDateUpper(selectedDate)}`;
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-28 gap-5">
+    <BloomScreen>
       <BloomHeader
         eyebrow="Calendar"
         title={'A more\nbalanced you'}
         subtitle="Your habits, tasks, and events in one place."
         art={ART.calendarBranch}
-        artClassName="absolute -right-6 -top-6 h-44 w-44"
+        artClassName="-right-6 -top-6 h-44 w-44"
       />
 
       <View className="flex-row items-center gap-2.5">
@@ -152,6 +153,6 @@ export default function CalendarScreen() {
           </BloomText>
         </View>
       ) : null}
-    </ScrollView>
+    </BloomScreen>
   );
 }

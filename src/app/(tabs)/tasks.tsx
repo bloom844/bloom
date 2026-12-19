@@ -1,4 +1,4 @@
-import { ScrollView, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 import { BloomCard } from '@/features/bloom/components/bloom-card';
@@ -11,6 +11,7 @@ import { BloomPressable } from '@/features/bloom/components/bloom-pressable';
 import { BloomQuoteCard } from '@/features/bloom/components/bloom-quote-card';
 import { BloomSectionHeader } from '@/features/bloom/components/bloom-section-header';
 import { BloomText } from '@/features/bloom/components/bloom-text';
+import { BloomScreen } from '@/features/bloom/components/bloom-screen';
 import { useTasksScreen } from '@/features/bloom/hooks/use-tasks-screen';
 import { CATEGORY_ICON } from '@/features/bloom/types/bloom';
 import type { BloomTask } from '@/features/bloom/types/bloom';
@@ -69,13 +70,13 @@ export default function TasksScreen() {
   const hasFiltering = taskSearch.trim().length > 0 || taskFilter !== 'All';
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-28 gap-5">
+    <BloomScreen>
       <BloomHeader
         eyebrow="Tasks"
         title={'Turn intentions\ninto progress'}
         subtitle="Focus on what matters, one task at a time."
         art={ART.tasksBranch}
-        artClassName="absolute -right-5 -top-6 h-44 w-44"
+        artClassName="-right-5 -top-6 h-44 w-44"
       />
 
       <View className="flex-row items-center gap-2.5">
@@ -228,6 +229,6 @@ export default function TasksScreen() {
           </BloomCard>
         </View>
       ) : null}
-    </ScrollView>
+    </BloomScreen>
   );
 }

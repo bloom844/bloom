@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 import { BloomCard } from '@/features/bloom/components/bloom-card';
@@ -11,6 +11,7 @@ import { BloomPressable } from '@/features/bloom/components/bloom-pressable';
 import { BloomRing } from '@/features/bloom/components/bloom-progress-ring';
 import { BloomText } from '@/features/bloom/components/bloom-text';
 import { BloomStatTile } from '@/features/bloom/components/bloom-stat-tile';
+import { BloomScreen } from '@/features/bloom/components/bloom-screen';
 import { useHabitsScreen } from '@/features/bloom/hooks/use-habits-screen';
 import { habitDoneOn } from '@/features/bloom/hooks/use-bloom-data';
 import { formatDayShort } from '@/features/bloom/utils/date';
@@ -43,13 +44,13 @@ export default function HabitsScreen() {
   } = useHabitsScreen();
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-28 gap-5">
+    <BloomScreen>
       <BloomHeader
         eyebrow="Habits"
         title={'Small habits\nbig changes'}
         subtitle="Consistency today. A better tomorrow."
         art={ART.habitBranch}
-        artClassName="absolute -right-5 -top-5 h-40 w-52"
+        artClassName="-right-5 -top-5 h-40 w-52"
       />
 
       <BloomPhotoCard
@@ -205,6 +206,6 @@ export default function HabitsScreen() {
           </View>
         )}
       </BloomCard>
-    </ScrollView>
+    </BloomScreen>
   );
 }

@@ -40,7 +40,9 @@ export function useHomeScreen() {
   const openUpcoming = tasks
     .filter((task) => !task.done && task.dueDate > today)
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.time.localeCompare(b.time));
-  const focusTask = openToday[0] ?? openUpcoming[0] ?? null;
+  const nextOpenTask = openToday[0] ?? openUpcoming[0] ?? null;
+  const focusTask = openToday.length > 0 || openUpcoming.length > 0 || todayTasks.length > 0 ? nextOpenTask : null;
+  const allClear = todayTasks.length > 0 && doneTasksToday === todayTasks.length && openUpcoming.length === 0;
   const agendaTasks = [...todayTasks, ...openUpcoming].slice(0, 5);
 
   const habitsDoneToday = habits.filter((habit) => (habit.logs[today] ?? 0) > 0).length;
@@ -81,6 +83,7 @@ export function useHomeScreen() {
     tasksRatio,
     agendaTasks,
     focusTask,
+    allClear,
     featureHabit,
     featureCurrent,
     featureTarget,

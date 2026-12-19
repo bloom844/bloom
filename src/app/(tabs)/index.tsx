@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 import { BloomAgendaRow } from '@/features/bloom/components/bloom-agenda-row';
@@ -13,6 +13,7 @@ import { BloomRing } from '@/features/bloom/components/bloom-progress-ring';
 import { BloomQuoteCard } from '@/features/bloom/components/bloom-quote-card';
 import { BloomStatTile } from '@/features/bloom/components/bloom-stat-tile';
 import { BloomText } from '@/features/bloom/components/bloom-text';
+import { BloomScreen } from '@/features/bloom/components/bloom-screen';
 import { useHomeScreen } from '@/features/bloom/hooks/use-home-screen';
 import { formatTime, relativeDayLabel } from '@/features/bloom/utils/date';
 import { ART } from '@/features/bloom/utils/art';
@@ -25,6 +26,7 @@ export default function HomeScreen() {
     tasksRatio,
     agendaTasks,
     focusTask,
+    allClear,
     featureHabit,
     featureCurrent,
     featureTarget,
@@ -49,14 +51,16 @@ export default function HomeScreen() {
   const featureSubtitle = featureHabit
     ? featureCurrent >= featureTarget
       ? 'Complete for today. Well done.'
-      : `Tap to log one ${featureHabit.unit}.`
+      : 'Tap to log one more.'
     : 'Add a habit to begin.';
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-28 gap-5">
+    <BloomScreen>
       <BloomHeader
         eyebrow="Today"
         title={'Big things\nbuild here'}
+        art={ART.tasksBranch}
+        artClassName="-right-6 -top-7 h-40 w-40"
         accessory={
           <BloomRing ratio={tasksRatio} size={88} stroke={4.5} color={Colors.light.hero} trackColor={Colors.light.goldSoftTint}>
             <View className="items-center">
@@ -71,7 +75,7 @@ export default function HomeScreen() {
         }
       />
 
-      {focusTask ? (
+      {focusTask && !allClear ? (
         <BloomPhotoCard
           art={ART.heroMagnolia}
           artClassName="w-[56%]"
@@ -93,9 +97,43 @@ export default function HomeScreen() {
             />
           </View>
         </BloomPhotoCard>
+      ) : allClear ? (
+        <BloomPhotoCard
+          art={ART.heroMagnolia}
+          artClassName="w-[56%]"
+          eyebrow="TODAY'S TASKS"
+          title="All clear for today"
+          className="min-h-[158px]">
+          <BloomText className="font-sans text-[12px] leading-[16px] text-on-hero/85">Everything on today’s list is done.</BloomText>
+          <View className="pt-2">
+            <BloomPillButton
+              label="Plan tomorrow"
+              arrow
+              tone="cream"
+              accessibilityLabel="Add a task"
+              onPress={openAddTask}
+              className="self-start"
+            />
+          </View>
+        </BloomPhotoCard>
       ) : (
-        <BloomPhotoCard art={ART.heroMagnolia} artClassName="w-[56%]" eyebrow="TODAY'S TASKS" title="All clear for today" className="min-h-[140px]">
-          <BloomText className="font-sans text-[12px] leading-[16px] text-on-hero/85">A quiet page. Enjoy it.</BloomText>
+        <BloomPhotoCard
+          art={ART.heroMagnolia}
+          artClassName="w-[56%]"
+          eyebrow="TODAY'S TASKS"
+          title="A fresh page"
+          className="min-h-[158px]">
+          <BloomText className="font-sans text-[12px] leading-[16px] text-on-hero/85">Nothing planned yet. Write down one small thing.</BloomText>
+          <View className="pt-2">
+            <BloomPillButton
+              label="Add task"
+              arrow
+              tone="cream"
+              accessibilityLabel="Add a task"
+              onPress={openAddTask}
+              className="self-start"
+            />
+          </View>
         </BloomPhotoCard>
       )}
 
@@ -140,7 +178,7 @@ export default function HomeScreen() {
       {featureHabit ? (
         <BloomPressable
           accessibilityRole="button"
-          accessibilityLabel={`Log one ${featureHabit.unit} of ${featureHabit.name}`}
+          accessibilityLabel={`Log 1 ${featureHabit.unit} of ${featureHabit.name}`}
           onPress={logFeatureHabit}>
           <BloomPhotoCard
             art={ART.waterGlass}
@@ -169,6 +207,6 @@ export default function HomeScreen() {
       ) : null}
 
       <BloomQuoteCard quote={'Discipline is self-respect\nin action.'} art={ART.homeRidge} />
-    </ScrollView>
+    </BloomScreen>
   );
 }

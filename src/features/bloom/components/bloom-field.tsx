@@ -14,6 +14,9 @@ type BloomFieldProps = {
   keyboardType?: 'default' | 'number-pad';
   maxLength?: number;
   hint?: string;
+  autoCorrect?: boolean;
+  returnKeyType?: 'done' | 'next' | 'default';
+  onSubmitEditing?: () => void;
 };
 
 /** Warm paper text field used across every Bloom sheet. */
@@ -27,6 +30,9 @@ export function BloomField({
   keyboardType = 'default',
   maxLength,
   hint,
+  autoCorrect = false,
+  returnKeyType,
+  onSubmitEditing,
 }: BloomFieldProps) {
   return (
     <View className="gap-1.5">
@@ -39,6 +45,9 @@ export function BloomField({
         placeholder={placeholder}
         placeholderTextColor={Colors.light.textSecondary}
         autoFocus={autoFocus}
+        autoCorrect={autoCorrect}
+        returnKeyType={returnKeyType}
+        onSubmitEditing={onSubmitEditing}
         multiline={multiline}
         keyboardType={keyboardType}
         maxLength={maxLength}
