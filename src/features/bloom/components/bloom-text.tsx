@@ -55,6 +55,6 @@ const TONE_CLASS: Record<NonNullable<BloomTextProps['tone']>, string> = {
   sky: 'text-sky',
 };
 
-export function BloomText({ type = 'body', tone = 'ink', className, ...rest }: BloomTextProps) {
-  return <Text className={cn(TYPE_CLASS[type], TONE_CLASS[tone], className)} {...rest} />;
+export function BloomText({ type = 'body', tone, className, ...rest }: BloomTextProps) {
+  return <Text className={cn(TYPE_CLASS[type], tone ? TONE_CLASS[tone] : null, className)} {...rest} />;
 }
