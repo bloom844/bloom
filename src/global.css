@@ -123,13 +123,13 @@
   --color-clay: var(--bloom-danger);
   --color-sky: var(--bloom-blue);
   --color-sky-soft: var(--bloom-blue-soft);
-  --font-serif: 'CormorantGaramond_600SemiBold', Georgia, 'Times New Roman', serif;
-  --font-serif-medium: 'CormorantGaramond_500Medium', Georgia, 'Times New Roman', serif;
-  --font-serif-light: 'CormorantGaramond_400Regular', Georgia, 'Times New Roman', serif;
-  --font-quote: 'EBGaramond_500Medium_Italic', Georgia, 'Times New Roman', serif;
-  --font-sans: 'DMSans_400Regular', system-ui, sans-serif;
-  --font-sans-medium: 'DMSans_500Medium', system-ui, sans-serif;
-  --font-sans-semibold: 'DMSans_600SemiBold', system-ui, sans-serif;
+  --font-serif: 'CormorantGaramond_600SemiBold';
+  --font-serif-medium: 'CormorantGaramond_500Medium';
+  --font-serif-light: 'CormorantGaramond_400Regular';
+  --font-quote: 'EBGaramond_500Medium_Italic';
+  --font-sans: 'DMSans_400Regular';
+  --font-sans-medium: 'DMSans_500Medium';
+  --font-sans-semibold: 'DMSans_600SemiBold';
 }
 
 @theme {
