@@ -19,6 +19,7 @@ import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import generatedAnalytics from '@/lib/newly-analytics.json';
 import { BloomCelebration } from '@/features/bloom/components/bloom-celebration';
 import { BloomRoutineRunner } from '@/features/bloom/components/bloom-routine-runner';
+import { BloomRemindersBridge } from '@/features/bloom/components/bloom-reminders-bridge';
 import { BloomSheets } from '@/features/bloom/components/bloom-sheets';
 
 type NewlyAnalyticsExtra = {
@@ -89,6 +90,7 @@ export default function RootLayout() {
             <BloomSheets />
             <BloomRoutineRunner />
             <BloomCelebration />
+            <BloomRemindersBridge />
           </ThemeProvider>
         </HeroUINativeProvider>
       </KeyboardProvider>

@@ -8,6 +8,7 @@ import { BloomIcon } from '@/features/bloom/components/bloom-icon';
 import { BloomPhotoCard } from '@/features/bloom/components/bloom-photo-card';
 import { BloomPillButton } from '@/features/bloom/components/bloom-pill-button';
 import { BloomPressable } from '@/features/bloom/components/bloom-pressable';
+import { BloomRemindersCard } from '@/features/bloom/components/bloom-reminders-card';
 import { BloomProgressBar } from '@/features/bloom/components/bloom-progress-bar';
 import { BloomRing } from '@/features/bloom/components/bloom-progress-ring';
 import { BloomQuoteCard } from '@/features/bloom/components/bloom-quote-card';
@@ -172,6 +173,8 @@ export default function HomeScreen() {
         <BloomStatTile icon="leaf" value={`${dayStreak}`} label="Day streak" onPress={goToHabits} />
         <BloomStatTile icon="star" value={`${habitsDoneToday}`} label="Habits done" onPress={goToCalendar} />
       </View>
+
+      <BloomRemindersCard />
 
       {featureHabit ? (
         <BloomPressable

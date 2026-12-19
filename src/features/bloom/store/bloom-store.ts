@@ -294,7 +294,9 @@ export const useBloomStore = create<BloomState>()(
       routines: [],
       events: [],
       seededDay: '',
+      remindersEnabled: false,
 
+      setRemindersEnabled: (value) => set({ remindersEnabled: value }),
       setHydrated: (value) => set({ hydrated: value }),
 
       ensureSeeded: () => {
@@ -555,6 +557,7 @@ export const useBloomStore = create<BloomState>()(
         routines: state.routines,
         events: state.events,
         seededDay: state.seededDay,
+        remindersEnabled: state.remindersEnabled,
       }),
       onRehydrateStorage: () => (state) => {
         if (!state) return;

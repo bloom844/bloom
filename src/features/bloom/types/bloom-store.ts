@@ -56,6 +56,8 @@ export interface BloomState {
   routines: BloomRoutine[];
   events: BloomEvent[];
   seededDay: string;
+  remindersEnabled: boolean;
+  setRemindersEnabled: (value: boolean) => void;
   setHydrated: (value: boolean) => void;
   ensureSeeded: () => void;
 

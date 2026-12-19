@@ -40,6 +40,7 @@ function BloomTaskSheetBody({ isOpen, task, onClose }: BloomTaskSheetProps) {
   const updateTask = useBloomStore((state) => state.updateTask);
   const deleteTask = useBloomStore((state) => state.deleteTask);
   const toggleSubtask = useBloomStore((state) => state.toggleSubtask);
+  const remindersEnabled = useBloomStore((state) => state.remindersEnabled);
 
   const [title, setTitle] = useState(task?.title ?? '');
   const [category, setCategory] = useState<TaskCategory>(task?.category ?? 'Personal');
@@ -163,7 +164,13 @@ function BloomTaskSheetBody({ isOpen, task, onClose }: BloomTaskSheetProps) {
         />
       </View>
       <BloomDateStepper label="Due date" value={dueDate} onChange={setDueDate} />
-      <BloomField label="Time" value={time} onChangeText={setTime} placeholder="09:30" hint="24-hour or 9:30 AM" />
+      <BloomField
+        label="Time"
+        value={time}
+        onChangeText={setTime}
+        placeholder="09:30"
+        hint={remindersEnabled ? '24-hour or 9:30 AM. A nudge arrives when it is due.' : '24-hour or 9:30 AM. Turn on gentle reminders on Home for a nudge.'}
+      />
       <BloomField
         label="Notes"
         value={notes}

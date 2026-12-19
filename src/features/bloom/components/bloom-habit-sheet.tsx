@@ -28,6 +28,7 @@ function BloomHabitSheetBody({ isOpen, habit, onClose }: BloomHabitSheetProps) {
   const addHabit = useBloomStore((state) => state.addHabit);
   const updateHabit = useBloomStore((state) => state.updateHabit);
   const deleteHabit = useBloomStore((state) => state.deleteHabit);
+  const remindersEnabled = useBloomStore((state) => state.remindersEnabled);
 
   const [name, setName] = useState(habit?.name ?? '');
   const [icon, setIcon] = useState<HabitIcon>(habit?.icon ?? 'meditation');
@@ -165,7 +166,7 @@ function BloomHabitSheetBody({ isOpen, habit, onClose }: BloomHabitSheetProps) {
         value={reminder}
         onChangeText={setReminder}
         placeholder="08:00"
-        hint="24-hour or 7:30 AM"
+        hint={remindersEnabled ? '24-hour or 7:30 AM. Sent daily at this time.' : '24-hour or 7:30 AM. Turn on gentle reminders on Home to receive it.'}
       />
       <BloomField
         label="Note"
