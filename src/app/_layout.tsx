@@ -1,16 +1,25 @@
 import '@/global.css';
 
+import { useFonts } from 'expo-font';
 import Constants from 'expo-constants';
-import { DarkTheme, DefaultTheme, Slot, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Slot, ThemeProvider } from 'expo-router';
 import { HeroUINativeProvider } from 'heroui-native';
-import { useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Newly } from '@newly/sdk-react-native';
+import {
+  CormorantGaramond_400Regular,
+  CormorantGaramond_500Medium,
+  CormorantGaramond_600SemiBold,
+} from '@expo-google-fonts/cormorant-garamond';
+import { EBGaramond_500Medium_Italic } from '@expo-google-fonts/eb-garamond';
+import { DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold } from '@expo-google-fonts/dm-sans';
 
-import { ThemeSwitchHost } from '@/components/theme-switch-host';
 import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import generatedAnalytics from '@/lib/newly-analytics.json';
+import { BloomCelebration } from '@/features/bloom/components/bloom-celebration';
+import { BloomRoutineRunner } from '@/features/bloom/components/bloom-routine-runner';
+import { BloomSheets } from '@/features/bloom/components/bloom-sheets';
 
 type NewlyAnalyticsExtra = {
   newlyAnalyticsEnabled?: unknown;
@@ -23,8 +32,6 @@ type NewlyAnalyticsExtra = {
 // which ships empty. They are deliberately NOT in app.json `expo.extra`: everything under
 // `extra` is a native input, so a per-project value there gives the project its own
 // fingerprint and costs it a full native build instead of the shared pre-built shell.
-// Projects scaffolded before the move still carry the four keys in `extra`, so that stays
-// the fallback.
 const generated = generatedAnalytics as {
   ingestKey?: string;
   apiUrl?: string;
@@ -50,9 +57,6 @@ const newlyIngestKey = typeof analytics.ingestKey === 'string' ? analytics.inges
 const newlyApiUrl = typeof analytics.apiUrl === 'string' ? analytics.apiUrl : '';
 const newlyAnalyticsSampling = typeof analytics.sampling === 'number' ? analytics.sampling : undefined;
 
-// Expo's floating gear and developer menu belong to whoever is debugging Expo, not to
-// the person looking at their own app. See src/lib/dev-menu.ts for why this is JS and
-// not an app.json plugin option.
 hideExpoDeveloperUi();
 
 if (analytics.enabled !== false && newlyIngestKey && newlyApiUrl) {
@@ -63,32 +67,28 @@ if (analytics.enabled !== false && newlyIngestKey && newlyApiUrl) {
   });
 }
 
-// Color scheme is driven by app.json `userInterfaceStyle` (automatic / light / dark) —
-// set by the design system at lock time. Uniwind follows the system color scheme by
-// default (adaptive themes), so the HeroUI/Uniwind design tokens switch light/dark on
-// their own; we only mirror it into React Navigation's theme here.
-//
-// KeyboardProvider (react-native-keyboard-controller) is mounted once at the root so any
-// screen can use KeyboardAwareScrollView / keyboard hooks for proper form handling — this
-// is the keyboard library the design system mandates over RN's KeyboardAvoidingView. It is
-// pre-baked into the scaffold (along with MMKV for persistence and Skia for charts) so the
-// native module set is fixed up front and screen work hot-reloads without a native rebuild.
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const [fontsLoaded] = useFonts({
+    CormorantGaramond_400Regular,
+    CormorantGaramond_500Medium,
+    CormorantGaramond_600SemiBold,
+    EBGaramond_500Medium_Italic,
+    DMSans_400Regular,
+    DMSans_500Medium,
+    DMSans_600SemiBold,
+  });
+
+  if (!fontsLoaded) return null;
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <KeyboardProvider>
         <HeroUINativeProvider>
-          <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-            {/* ThemeSwitchHost is always mounted (zero cost when unused) so any theme
-                toggle switches via useThemeSwitch() and the circular reveal plays. */}
-            <ThemeSwitchHost>
-              {/* The scaffold boots straight into src/app/index.tsx (the Newly welcome
-                  screen), no tab bar. src/components/app-tabs.tsx is the NativeTabs
-                  reference: when the app has tab routes, render <AppTabs /> here
-                  instead of <Slot /> (explore.tsx is its second tab). */}
-              <Slot />
-            </ThemeSwitchHost>
+          <ThemeProvider value={DefaultTheme}>
+            <Slot />
+            <BloomSheets />
+            <BloomRoutineRunner />
+            <BloomCelebration />
           </ThemeProvider>
         </HeroUINativeProvider>
       </KeyboardProvider>

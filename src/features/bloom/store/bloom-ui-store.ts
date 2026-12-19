@@ -1,0 +1,45 @@
+import { create } from 'zustand';
+
+import { todayKey } from '@/features/bloom/utils/date';
+import type { BloomUiState } from '@/features/bloom/types/bloom-ui';
+
+export const useBloomUiStore = create<BloomUiState>()((set) => ({
+  activeTab: 'home',
+  selectedDate: todayKey(),
+  activeRoutineType: 'morning',
+  taskFilter: 'All',
+  taskSort: 'smart',
+  taskSearch: '',
+  showAllTasks: false,
+  showHabitStats: false,
+  weekStartOffset: 0,
+  weekViewStart: todayKey(),
+  calendarView: 'day',
+  runnerRoutineID: null,
+  runnerStepIndex: 0,
+  sheet: null,
+  editingID: null,
+  parentRoutineID: null,
+  celebrationKey: null,
+  celebrationTitle: '',
+  celebrationKind: 'task',
+
+  setActiveTab: (tab) => set({ activeTab: tab }),
+  setSelectedDate: (key) => set({ selectedDate: key }),
+  setActiveRoutineType: (type) => set({ activeRoutineType: type }),
+  setTaskFilter: (filter) => set({ taskFilter: filter }),
+  setTaskSort: (sort) => set({ taskSort: sort }),
+  setTaskSearch: (value) => set({ taskSearch: value }),
+  toggleShowAllTasks: () => set((state) => ({ showAllTasks: !state.showAllTasks })),
+  toggleHabitStats: () => set((state) => ({ showHabitStats: !state.showHabitStats })),
+  shiftWeek: (amount) => set((state) => ({ weekStartOffset: state.weekStartOffset + amount })),
+  setWeekViewStart: (key) => set({ weekViewStart: key }),
+  setCalendarView: (view) => set({ calendarView: view }),
+  openRunner: (routineID, startIndex = 0) => set({ runnerRoutineID: routineID, runnerStepIndex: startIndex }),
+  closeRunner: () => set({ runnerRoutineID: null, runnerStepIndex: 0 }),
+  setRunnerStepIndex: (index) => set({ runnerStepIndex: index }),
+  openSheet: (sheet, editingID = null, parentRoutineID = null) => set({ sheet, editingID, parentRoutineID }),
+  closeSheet: () => set({ sheet: null, editingID: null, parentRoutineID: null }),
+  triggerCelebration: ({ title, kind }) => set({ celebrationKey: Date.now(), celebrationTitle: title, celebrationKind: kind }),
+  clearCelebration: () => set({ celebrationKey: null }),
+}));
